@@ -47,10 +47,8 @@ jobs:
       - name: Download top languages card (light)
         run: curl -o dist/top-langs-light.svg "https://github-stats-extended.vercel.app/api/top-langs/?username=adil192&role=OWNER,ORGANIZATION_MEMBER&show_icons=true&count_private=false&langs_count=8&hide=CMake,ShaderLab,C%23,C%2B%2B&layout=compact&exclude_repo=android_kernel_samsung_gts7,twrp_device_samsung_gts7lwifi,android10_kernel_samsung_gts7lwifi,android_device_samsung_gts7lwifi,android_kernel_samsung_exynos990,android_kernel_samsung_gts7lwifi-old,proprietary_vendor_samsung_gts7lwifi,android_device_samsung_r8s,proprietary_vendor_samsung_r8s,proprietary_vendor_samsung_sm8250-common,android_device_samsung_sm8250-common,android_device_samsung_exynos990-common,kernel_samsung_exynos990,proprietary_vendor_samsung_exynos990-common,recovery_device_samsung_r8s,PatientAccess_Patched,Stagecoach_Patched,social-old,web-repo,Adil-Hanney-Org&custom_title=Most%20used%20languages"
 
-      # push the content of <build_dir> to a branch
-      # the content will be available at https://raw.githubusercontent.com/adil192/adil192/<target_branch>/<file> , or as github page
-      - name: push github-contribution-grid-snake.svg to the output branch
-        uses: crazy-max/ghaction-github-pages@v3.1.0
+      - name: Push to the 'snake' branch
+        uses: crazy-max/ghaction-github-pages@v5
         with:
           target_branch: snake
           build_dir: dist

@@ -1,0 +1,38 @@
+name: Check for Terra build failures
+
+on:
+  # run automatically every 12 hours
+  schedule:
+    - cron: "27 */12 * * *" 
+
+  # allows to manually run the job at any time
+  workflow_dispatch:
+
+  # run on every push on the master branch
+  push:
+    branches:
+      - master
+
+jobs:
+  generate:
+    permissions: 
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Produce atom feed
+        run: python3 .github/scripts/terra-failures.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Push to the 'feed' branch
+        uses: crazy-max/ghaction-github-pages@v5
+        with:
+          target_branch: feed
+          build_dir: public
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
